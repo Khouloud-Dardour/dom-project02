@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Color Changer</title>
+<style>
+  /* ===== Global Styles ===== */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    transition: background 0.5s ease;
+    overflow: hidden;
+  }
+
+  /* ===== Container ===== */
+  .container {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px 60px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+
+  h1 {
+    color: #fff;
+    margin-bottom: 30px;
+    font-size: 3rem;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+  }
+
+  /* ===== Color Box ===== */
+  #color-box {
+    width: 250px;
+    height: 250px;
+    margin: 0 auto 30px auto;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #3498db, #9b59b6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: #fff;
+    font-size: 1.2rem;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+    transition: background 0.8s ease, transform 0.5s ease;
+    cursor: pointer;
+  }
+
+  #color-box:hover {
+    transform: scale(1.05);
+  }
+
+  /* ===== Button ===== */
+  #change-color-btn {
+    padding: 15px 35px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff7e5f, #feb47b);
+    color: #fff;
+    font-weight: bold;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s, background 0.5s;
+  }
+
+  #change-color-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    background: linear-gradient(135deg, #ff6a5f, #ffa87b);
+  }
+
+  #change-color-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+</style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Color Changer</h1>
+    <div id="color-box">#3498DB</div>
+    <button id="change-color-btn">Change Color</button>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const colorBox = document.getElementById("color-box");
+      const changeBtn = document.getElementById("change-color-btn");
+      const body = document.body;
+
+      function getRandomColor() {
+        const letters = '0123456789ABCDEF';
+        let color = '#';
+        for (let i = 0; i < 6; i++) {
+          color += letters[Math.floor(Math.random() * 16)];
+        }
+        return color;
+      }
+
+      function getRandomGradient() {
+        const color1 = getRandomColor();
+        const color2 = getRandomColor();
+        return `linear-gradient(135deg, ${color1}, ${color2})`;
+      }
+
+      changeBtn.addEventListener("click", () => {
+        const gradient = getRandomGradient();
+        colorBox.style.background = gradient;
+        body.style.background = gradient;
+        // Update text to show first color
+        const firstColor = gradient.match(/#[0-9A-F]{6}/gi)[0];
+        colorBox.textContent = firstColor;
+      });
+
+      // Optional: click on box also changes color
+      colorBox.addEventListener("click", () => {
+        changeBtn.click();
+      });
+    });
+  </script>
+
+</body>
+</html>
